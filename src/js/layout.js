@@ -40,7 +40,7 @@
     { label: 'Accueil', icon: 'home', href: '/' },
     { label: 'Membres', icon: 'group', href: '/memberlist', hideOnMobile: true },
     { label: 'Discord', svg: 'discord', href: 'https://discord.com/invite/bnK7vyGjXV', external: true },
-    { label: 'Annexe', icon: 'menu_book', href: 'https://snj-base-de-donnees.vercel.app/', external: true },
+    { label: 'Annexe', icon: 'menu_book', href: 'https://annexe-snj.fr/', external: true },
     { label: 'Carte', icon: 'map', href: '/t16-iii-carte', guestHideOnMobile: true }
   ];
 
