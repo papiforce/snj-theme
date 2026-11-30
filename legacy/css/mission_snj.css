@@ -1,0 +1,122 @@
+.rang_miss, .dispo_miss {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid;
+    border-radius: 2px;
+}
+
+.rang_miss {
+    width: 28px;
+    height: 28px;
+}
+
+.encadre[data-rang="S"] .rang_miss {
+    border-color: #c9a558;
+    color: #c9a558;
+    background: rgba(201, 165, 88, 0.08);
+}
+
+.encadre[data-rang="S"] {
+    border-left: 2px solid var(--sg-gold) !important;
+} 
+
+.encadre[data-rang="A"] .rang_miss {
+    color: #d6756a;
+    border: 1px solid rgba(139, 42, 32, 0.6);
+    background: rgba(139, 42, 32, 0.15);
+}
+
+.encadre[data-rang="A"] {
+    border-left: 2px solid #8b2a20 !important;
+} 
+
+.encadre[data-rang="B"] .rang_miss {
+    color: #a8bd8a;
+    border: 1px solid rgba(74, 93, 58, 0.7);
+    background: rgba(74, 93, 58, 0.2);
+}
+
+.encadre[data-rang="B"] {
+    border-left: 2px solid #4a5d3a !important;
+} 
+
+.encadre[data-rang="C"] .rang_miss {
+    color: #8aa3d4;
+    border: 1px solid rgba(42, 58, 94, 0.8);
+    background: rgba(42, 58, 94, 0.25);
+}
+
+.encadre[data-rang="C"] {
+    border-left: 2px solid #2a3a5e !important;
+} 
+
+.encadre[data-rang="D"] .rang_miss {
+    border: 1px solid color-mix(in srgb, #6b4fa0 40%, transparent);
+    background: color-mix(in srgb, #6b4fa0 6%, transparent);
+    color: #6b4fa0;
+}
+
+.encadre[data-rang="D"] {
+    border-left: 2px solid #6b4fa0 !important;
+} 
+
+.encadre {
+    margin-bottom: 1rem; 
+    font-style: normal !important; 
+} 
+
+.encadre_titre {
+    font-size: 15px !important;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--sg-ink-700);
+}
+
+.encadre_titre i {
+    font-size: 10px !important;
+}
+
+.bas_miss {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rec_miss {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.rec_miss i {
+    color: #c9bfa3;
+    text-transform: none;
+    font-size: 15px;
+    font-family: 'IM feel English', serif;
+}
+
+.dispo_miss {
+    padding: 0px 5px;
+}
+
+.dispo_miss[data-rang="dispo"] {
+    border-color: #6b8a4e;
+    color: #6b8a4e;
+} 
+
+.dispo_miss[data-rang="resa"] {
+    border-color: #a63c2f;
+    color: #a63c2f;
+} 
+
+.content_rec {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}

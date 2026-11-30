@@ -1,0 +1,187 @@
+/* ─── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --ink-950:  #0a0908;
+  --ink-900:  #110f0d;
+  --ink-850:  #17140f;
+  --ink-800:  #1d1914;
+  --ink-700:  #2a251d;
+  --ink-600:  #3a3228;
+ 
+  --gold:      #c9a558;
+  --gold-soft: #a48744;
+  --gold-dim:  #6e5a2d;
+ 
+  --paper-50:  #f4ecd8;
+  --paper-100: #e8dfc9;
+  --paper-200: #c9bfa3;
+  --paper-300: #9c9278;
+  --paper-400: #6e664f;
+ 
+  --f-display: 'Cinzel', serif;
+  --f-serif:   'Inria Sans', sans-serif;
+  --f-jp:      'Noto Serif JP', serif;
+}
+
+.rp-card {
+  width: 750px;
+  background: var(--ink-950);
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+}
+.rp-card::before {
+  content: '';
+  position: absolute; 
+  inset: 0; 
+  z-index: 0; 
+  pointer-events: none; 
+  opacity: .35;
+}
+ 
+/* ── IMAGE BANNIÈRE ─────────────────────────────────────── */
+.rp-card__banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  display: block;
+}
+.rp-card__banner-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.65) sepia(.35);
+  opacity: .8;
+  display: block;
+}
+/* Placeholder quand pas d'image */
+.rp-card__banner--placeholder {
+  background: linear-gradient(160deg, #1a2a1a 0%, var(--ink-900) 50%, #0d1510 100%);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  background-size: cover;
+}
+.rp-card__banner--placeholder .rp-card__banner-jp {
+  font-family: var(--f-jp); font-size: 80px;
+  color: rgba(201,165,88,.06); user-select: none;
+}
+/* Dégradé bas de bannière */
+.rp-card__banner::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    transparent 30%,
+    rgba(10,9,8,.5) 70%,
+    var(--ink-950) 100%
+  );
+}
+/* Tag "POST EVENT" ou similaire — optionnel */
+.rp-card__banner-tag {
+  position: absolute; z-index: 2;
+  bottom: 14px; right: 16px;
+  font-family: var(--f-display); font-size: 7px;
+  letter-spacing: .4em; text-transform: uppercase;
+  color: var(--paper-300);
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 2px;
+}
+ 
+/* ── IDENTITÉ ───────────────────────────────────────────── */
+.rp-card__identity {
+  position: relative; z-index: 1;
+  padding: 20px 28px 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.rp-card__titre {
+  font-family: var(--f-display); 
+  font-size: 30px;
+  letter-spacing: .18em; 
+  text-transform: uppercase;
+  color: var(--paper-50); 
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.rp-card__ft {
+  font-family: var(--f-display); 
+  font-size: 10px;
+  letter-spacing: .36em; 
+  text-transform: uppercase;
+  color: var(--paper-400);
+}
+ 
+/* ── SÉPARATEUR ─────────────────────────────────────────── */
+.rp-card__sep {
+  display: flex; align-items: center; gap: 10px;
+  margin: 18px 28px 0;
+}
+.rp-card__sep-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+.rp-card__sep-glyph {
+  font-family: var(--f-jp); font-size: 11px;
+  color: var(--gold-dim); opacity: .7; letter-spacing: .2em;
+}
+.rp-card__sep-line--r {
+  background: linear-gradient(90deg, transparent, var(--gold-dim));
+}
+ 
+/* ── CORPS DU TEXTE ─────────────────────────────────────── */
+.rp-card__body {
+  position: relative;
+  z-index: 1;
+  padding: 18px 28px 0;
+}
+.rp-card__body::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.img-pnj-snj {
+    float: left;
+    width: 10rem;
+    height: 10rem;
+    border: 2px solid var(--gold-soft);
+    margin: 0 15px;
+    background-size: cover;
+}
+
+.rp-card__text {
+  font-family: var(--f-serif);
+  font-size: 13.5px; line-height: 1.88;
+  color: var(--paper-200);
+  text-align: justify;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+ 
+/* ── FOOTER ─────────────────────────────────────────────── */
+.rp-card__footer {
+  position: relative; 
+  z-index: 1;
+  display: flex; 
+  align-items: center; 
+  justify-content: flex-end;
+  padding: 16px 28px 20px;
+  margin-top: 4px;
+}
+
+.rp-card__author {
+  font-family: var(--f-display); 
+  font-size: 7px;
+  letter-spacing: .4em; 
+  text-transform: uppercase;
+  color: var(--paper-400); 
+  opacity: 1;
+}
+
+.rp-card__author span { 
+    color: var(--gold-dim); 
+}
+
+ 

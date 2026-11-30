@@ -1,0 +1,303 @@
+/* =========================================================
+   RÉSUMÉ RP — feuille de style indépendante
+   Elle ne dépend d'aucun autre CSS : tout est défini ici.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+.rpr {
+  --r-ink-950: #0a0908;
+  --r-ink-900: #110f0d;
+  --r-ink-800: #1d1914;
+  --r-ink-700: #2a251d;
+  --r-ink-600: #3a3228;
+  --r-gold: #c9a558;
+  --r-gold-soft: #a48744;
+  --r-gold-dim: #6e5a2d;
+  --r-paper-50: #f4ecd8;
+  --r-paper-200: #c9bfa3;
+  --r-paper-300: #9c9278;
+  --r-display: 'Cinzel', serif;
+  --r-serif: 'IM Fell English', Georgia, serif;
+  width: 750px;
+  max-width: 100%;
+  margin: 12px auto 0;
+  background: var(--r-ink-950);
+  border: 1px solid var(--r-ink-700);
+  font-family: var(--r-serif);
+}
+
+/* ---------- Titre pliable ---------- */
+
+.rpr-titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 28px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--r-display);
+  font-size: 11px;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--r-gold);
+  background: #130f09;
+  border-left: 2px solid var(--r-gold-dim);
+  transition: color .2s;
+}
+
+.rpr-titre::-webkit-details-marker {
+  display: none;
+}
+
+.rpr-titre:hover {
+  color: var(--r-paper-50);
+}
+
+.rpr-titre::before {
+  content: '';
+  border-left: 6px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform .25s;
+}
+
+.rpr[open]>.rpr-titre::before {
+  transform: rotate(90deg);
+}
+
+.rpr-corps {
+  padding: 18px 14px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Un PNJ ---------- */
+
+.rpr-pnj {
+  padding: 16px 18px;
+  background: var(--r-ink-900);
+  border: 1px solid var(--r-ink-700);
+  border-left: 3px solid var(--r-gold-dim);
+}
+
+.rpr-tete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.rpr-avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--r-gold-soft);
+  background-color: #0e0c09;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 4px rgba(201, 165, 88, .08);
+}
+
+.rpr-nom {
+  font-family: var(--r-display);
+  font-size: 17px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--r-paper-50);
+}
+
+/* ---------- Barres vie / chakra ----------
+   Le libellé, le remplissage et le pourcentage se génèrent tout seuls
+   à partir de --vie et --chakra écrits sur la div rpr-pnj.
+   ------------------------------------------------------ */
+
+.rpr-barre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.rpr-vie {
+  counter-reset: val var(--vie, 0);
+}
+
+.rpr-chakra {
+  counter-reset: val var(--chakra, 0);
+}
+
+.rpr-barre::before {
+  flex: 0 0 52px;
+  font-family: var(--r-display);
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--r-paper-300);
+}
+
+.rpr-vie::before {
+  content: 'Vie';
+}
+
+.rpr-chakra::before {
+  content: 'Chakra';
+}
+
+.rpr-barre::after {
+  content: counter(val) ' %';
+  flex: 0 0 48px;
+  text-align: right;
+  font-family: var(--r-display);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--r-paper-200);
+}
+
+.rpr-piste {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  background: var(--r-ink-800);
+  border: 1px solid var(--r-ink-600);
+}
+
+.rpr-piste::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transition: width .4s;
+}
+
+.rpr-vie .rpr-piste::before {
+  width: calc(var(--vie, 0) * 1%);
+  background: linear-gradient(90deg, #6e1f17, #c4503f);
+  box-shadow: 0 0 10px rgba(196, 80, 63, .45);
+}
+
+.rpr-chakra .rpr-piste::before {
+  width: calc(var(--chakra, 0) * 1%);
+  background: linear-gradient(90deg, #254a7c, #4a90d9);
+  box-shadow: 0 0 10px rgba(74, 144, 217, .45);
+}
+
+/* valeur inconnue : barre rayée et ??? */
+.rpr-barre.rpr-inconnu::after {
+  content: '???';
+}
+
+.rpr-barre.rpr-inconnu .rpr-piste::before {
+  width: 100%;
+  background: repeating-linear-gradient(45deg, #2a251d 0, #2a251d 6px, #3a3228 6px, #3a3228 12px);
+  box-shadow: none;
+}
+
+/* ---------- Dépliant stats & techniques ---------- */
+
+.rpr-tech {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--r-ink-700);
+}
+
+.rpr-tech>summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--r-display);
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--r-gold-soft);
+  transition: color .2s;
+}
+
+.rpr-tech>summary::-webkit-details-marker {
+  display: none;
+}
+
+.rpr-tech>summary:hover {
+  color: var(--r-gold);
+}
+
+.rpr-tech>summary::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transition: transform .25s;
+}
+
+.rpr-tech[open]>summary::before {
+  transform: rotate(135deg) scale(1.4);
+}
+
+.rpr-item {
+  position: relative;
+  margin-top: 8px;
+  padding-left: 17px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--r-paper-200);
+}
+
+.rpr-tech>summary+.rpr-item {
+  margin-top: 12px;
+}
+
+.rpr-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  background: var(--r-gold);
+  transform: rotate(45deg);
+}
+
+.rpr-item b {
+  font-weight: normal;
+  color: var(--r-gold);
+}
+
+.rpr-note {
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--r-gold-soft);
+}
+
+/* ---------- Techniques en iframe : alignées sur une seule ligne ----------
+   Les iframes se placent côte à côte (deux visibles d'un coup) et
+   la ligne défile à l'horizontale s'il y en a davantage.
+   Colle simplement tes iframes dans <div class="rpr-embeds">.
+   ------------------------------------------------------------------- */
+
+.rpr-embeds {
+  display: flex;
+  gap: 8px;
+  margin: 14px -18px 0;
+  padding: 0 4px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--r-gold-dim) var(--r-ink-800);
+}
+
+.rpr-embeds iframe {
+  flex: 0 0 350px;
+  width: 350px;
+  height: 600px;
+  border: 0;
+  background: var(--r-ink-900);
+  scroll-snap-align: start;
+}

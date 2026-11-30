@@ -1,0 +1,53 @@
+.encadre span {
+    font-family: var(--sg-font-display);
+    letter-spacing: 2.5px;
+    color: var(--sg-gold);
+    text-transform: uppercase;
+    min-width: 70px;
+    background: var(--sg-ink-600);
+    border-left: 2px solid var(--sg-gold-dim);
+    padding-left: 7px;
+    margin-right: 12px;
+    white-space: nowrap;
+    font-size: 7.5px;
+    padding: 1px 7px 1px 5px;
+}
+
+.encadre_titre_bijuu {
+    font-family: var(--sg-font-display);
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--sg-gold-soft);
+    text-transform: uppercase;
+}
+
+.sous_titre {
+    font-family: var(--sg-font-serif);
+    font-size: 17px;
+    color: var(--sg-gold-dim);
+    font-style: italic;
+}
+
+.ava_bijuu {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin-bottom: 1rem;
+    border-radius: var(--sg-r-md);
+    border: 1px solid var(--sg-ink-700);
+}
+
+.info_bijuu {
+    color: var(--sg-paper-200);
+}
+
+.desc_bijuu {
+    color: var(--sg-paper-200);
+}
+
+.liste_bijuu {
+    display: flex;
+    gap: 2rem;
+}
