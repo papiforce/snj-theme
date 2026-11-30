@@ -17,7 +17,7 @@
 (function () {
   'use strict';
 
-  var ANNEXE = 'https://snj-base-de-donnees.vercel.app';
+  var ANNEXE = 'https://annexe-snj.fr';
   var DISCORD = 'https://discord.com/invite/bnK7vyGjXV';
 
   /* ----------------------------------------------------------------------

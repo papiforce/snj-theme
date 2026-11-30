@@ -2,7 +2,7 @@
 
 Thème Forumactif (version **AwesomeBB**) du forum Sengoku no Jidai.
 Forum de test : https://alendria.forumactif.com — production : https://sengoku-no-jidai.forumactif.com
-Annexe (Next.js + MongoDB sur Vercel) : https://snj-base-de-donnees.vercel.app
+Annexe (Next.js + MongoDB, VPS OVH) : https://annexe-snj.fr
 
 Ce dépôt est la **source de vérité** du code du forum. On modifie ici, puis on reporte
 dans le panneau d'administration (PA), puis on commit.
