@@ -712,7 +712,7 @@ dans le panneau d'administration (PA), puis on commit.
   seul), **fuda** `.sgc-tags` / `.sgc-tag` (étiquettes libellé / valeur en Zen Antique, `--wide` sur 2 colonnes) ; le rang
   n'est pas répété dans les étiquettes. **Séparateur de la refonte** `.sgc-notch` (filet en V, `--logo` avec le logo au
   trait, `--up` pointe en haut pour fermer). **Parties** `.sgc-part` : **mon** `.sgc-mon` (kanji dans un cercle teinté),
-  titre en Zen Antique, filet qui file vers la droite. `.sgc-duo` : **grands chiffres** `.sgc-stats` (taille, poids ;
+  titre en Zen Antique, filet qui file vers la droite. `.sgc-duo` (padding `0 46px`, 0 en largeur réduite, demande de Vinny) : **grands chiffres** `.sgc-stats` (taille, poids ;
   unité à la couleur d'accent) | texte. `.sgc-quote` : texte entre **crochets japonais 「 」** (en largeur réduite : padding de 8px, `::before` à `left: -31px`, `::after` à `right: -31px`, demande de Vinny). **Chronologie**
   `.sgc-chrono` / `.sgc-step` : « An » en petites capitales et l'année en grand chiffre Zen Antique, **tomoe du logo de
   SnJ** (trois magatama, `.sgc-step__mark`) sur un fil, titre à la couleur d'accent ; en largeur réduite, tomoe et fil à
