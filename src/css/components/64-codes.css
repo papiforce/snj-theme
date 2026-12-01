@@ -368,6 +368,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 32px;
   align-items: start;
+  padding: 0 46px; /* demande de Vinny ; 0 en largeur réduite */
 }
 
 .sgc-stats {
@@ -610,6 +611,7 @@
   .sgc-duo {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+    padding: 0;
   }
 
   .sgc-stats {
